@@ -71,7 +71,7 @@ func _physics_process(delta: float) -> void:
 	if keyboard.length() > 0.05:
 		direction_input = keyboard
 	var basis := camera_pivot.global_transform.basis
-	var direction := basis.x * direction_input.x + -basis.z * direction_input.y
+	var direction := basis.x * direction_input.x + basis.z * direction_input.y
 	direction.y = 0
 	direction = direction.normalized()
 	velocity.x = move_toward(velocity.x, direction.x * move_speed, acceleration * delta)
