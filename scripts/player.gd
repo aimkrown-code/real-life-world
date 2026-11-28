@@ -60,9 +60,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif not event.pressed and event.index == look_touch_id:
 			look_touch_id = -1
 	elif event is InputEventScreenDrag and event.index == look_touch_id:
-		var delta := event.position - last_look_position
-		camera_pivot.rotate_y(-delta.x * 0.006)
-		camera_pivot.rotation.x = clampf(camera_pivot.rotation.x - delta.y * 0.004, -0.65, 0.35)
+		var drag_delta: Vector2 = event.position - last_look_position
+		camera_pivot.rotate_y(-drag_delta.x * 0.006)
+		camera_pivot.rotation.x = clampf(camera_pivot.rotation.x - drag_delta.y * 0.004, -0.65, 0.35)
 		last_look_position = event.position
 
 func _physics_process(delta: float) -> void:
