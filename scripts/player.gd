@@ -16,6 +16,7 @@ var last_look_position := Vector2.ZERO
 func _ready() -> void:
 	_build_visual()
 	_build_camera()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _build_visual() -> void:
 	var body_mesh := MeshInstance3D.new()
@@ -50,7 +51,11 @@ func _build_camera() -> void:
 	camera.current = true
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_pivot.rotate_y(-event.relative.x * mouse_sensitivity)
 		camera_pivot.rotation.x = clampf(camera_pivot.rotation.x - event.relative.y * mouse_sensitivity, -0.65, 0.35)
 	elif event is InputEventScreenTouch:
