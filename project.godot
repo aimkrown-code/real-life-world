@@ -4,7 +4,7 @@ config_version=5
 config/name="REAL LIFE : World"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/description="3D open-world life simulation prototype"
+config/description="PC-first 3D open-world life simulation"
 
 [display]
 window/size/viewport_width=1280
