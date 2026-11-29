@@ -11,6 +11,8 @@ var speed: float = 0.0
 var occupied: bool = false
 var driver: WorldPlayer
 var camera_pivot: Node3D
+var driver_collision_layer: int
+var driver_collision_mask: int
 
 func _ready() -> void:
 	_build_car()
@@ -97,6 +99,10 @@ func enter(player_node: WorldPlayer) -> void:
 		return
 	occupied = true
 	driver = player_node
+	driver_collision_layer = driver.collision_layer
+	driver_collision_mask = driver.collision_mask
+	driver.collision_layer = 0
+	driver.collision_mask = 0
 	driver.visible = false
 	driver.set_physics_process(false)
 	camera_pivot.get_child(0).get_child(0).current = true
@@ -106,9 +112,14 @@ func exit_vehicle() -> void:
 		return
 	occupied = false
 	driver.global_position = global_position + global_basis.x * 2.0 + Vector3.UP
+	driver.collision_layer = driver_collision_layer
+	driver.collision_mask = driver_collision_mask
 	driver.visible = true
 	driver.set_physics_process(true)
+	driver.camera_pivot.get_child(0).get_child(0).current = true
 	driver = null
+	speed = 0.0
+	velocity = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
 	if not occupied:
