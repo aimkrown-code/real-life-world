@@ -1,19 +1,23 @@
 # REAL LIFE : World
 
-Jeu de simulation de vie 3D en monde ouvert, conçu pour Android avec Godot 4.
+Jeu de simulation de vie 3D en monde ouvert, développé avec Godot 4.
 
-## Prototype initial
+## Direction du projet
+- Cible principale : PC Windows 10/11.
+- Monde ouvert original inspiré des jeux de simulation urbaine.
 - Caméra à la troisième personne.
-- Personnage contrôlable au clavier et par commandes tactiles.
-- Petite zone urbaine générée procéduralement.
-- Bâtiments et terrain avec collisions physiques.
-- Workflow CI pour vérifier le projet et préparer un APK Android de débogage.
+- Déplacement à pied, conduite, interactions, PNJ, économie et progression.
+- Rendu Godot Compatibility pour privilégier la compatibilité avec les GPU modestes.
 
-Le projet est en développement. Une compilation réussie ne garantit pas l'absence totale de bugs sur tous les appareils ; chaque version doit être testée sur appareil réel.
+## État
+Prototype en développement. Les fonctionnalités doivent être intégrées dans la scène principale puis vérifiées dans Godot et sur une machine Windows. Une compilation réussie ne garantit pas l'absence de bugs.
 
 ## Lancer
-Ouvrir le fichier project.godot dans Godot 4.4+ puis lancer la scène principale.
+Ouvrir `project.godot` dans Godot 4.4 ou supérieur puis lancer le projet.
 
-## Contrôles
-Clavier : WASD ou ZQSD, espace pour sauter.
-Android : joystick virtuel à gauche, bouton Sauter à droite.
+## Contrôles prévus
+- Déplacement à pied : ZQSD / WASD.
+- Saut : Espace.
+- Interaction / entrer ou sortir d'un véhicule : E.
+- Conduite : ZQSD / WASD.
+- Frein : Espace.
