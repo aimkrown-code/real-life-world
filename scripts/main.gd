@@ -1,7 +1,10 @@
 extends Node3D
 
 const PLAYER_SCRIPT = preload("res://scripts/player.gd")
+const CAR_SCRIPT = preload("res://scripts/vehicle.gd")
+
 var player: WorldPlayer
+var car: DriveableCar
 var joystick_touch := -1
 var joystick_origin := Vector2.ZERO
 var joystick_vector := Vector2.ZERO
@@ -11,6 +14,7 @@ func _ready() -> void:
 	_setup_input()
 	_build_environment()
 	_spawn_player()
+	_spawn_vehicle()
 	_build_hud()
 
 func _setup_input() -> void:
@@ -19,7 +23,8 @@ func _setup_input() -> void:
 		"move_back": [KEY_S, KEY_DOWN],
 		"move_left": [KEY_A, KEY_Q, KEY_LEFT],
 		"move_right": [KEY_D, KEY_RIGHT],
-		"jump": [KEY_SPACE]
+		"jump": [KEY_SPACE],
+		"interact": [KEY_E]
 	}
 	for action in actions:
 		if not InputMap.has_action(action):
@@ -28,6 +33,12 @@ func _setup_input() -> void:
 			var event := InputEventKey.new()
 			event.physical_keycode = keycode
 			InputMap.action_add_event(action, event)
+
+func _process(_delta: float) -> void:
+	if player == null or car == null or car.occupied:
+		return
+	if Input.is_action_just_pressed("interact") and player.global_position.distance_to(car.global_position) < 4.5:
+		car.enter(player)
 
 func _build_environment() -> void:
 	var world_env := WorldEnvironment.new()
@@ -130,19 +141,25 @@ func _spawn_player() -> void:
 	player.position = Vector3(0, 1.2, 8)
 	add_child(player)
 
+func _spawn_vehicle() -> void:
+	car = CAR_SCRIPT.new()
+	car.name = "PlayerCar"
+	car.position = Vector3(3.2, 0.0, 8.0)
+	add_child(car)
+
 func _build_hud() -> void:
 	var hud := CanvasLayer.new()
 	add_child(hud)
 	var title := Label.new()
-	title.text = "REAL LIFE : WORLD  •  PROTOTYPE"
+	title.text = "REAL LIFE : WORLD  •  PC GAMEPLAY PROTOTYPE"
 	title.position = Vector2(24, 18)
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color.WHITE)
 	hud.add_child(title)
 	var hint := Label.new()
-	hint.text = "Glisse à droite pour regarder"
+	hint.text = "ZQSD/WASD : marcher  |  E : entrer/sortir du véhicule  |  Souris : regarder  |  Espace : frein en voiture"
 	hint.position = Vector2(24, 48)
-	hint.add_theme_font_size_override("font_size", 16)
+	hint.add_theme_font_size_override("font_size", 15)
 	hint.add_theme_color_override("font_color", Color(0.9, 0.92, 0.96))
 	hud.add_child(hint)
 	var jump := Button.new()
